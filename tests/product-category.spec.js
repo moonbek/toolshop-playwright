@@ -25,7 +25,7 @@ test('verify page title', async({page}) => {
   await categoryPage.open('/category/power-tools');
   
   // verify title
-  await categoryPage.open('/category/power-tools');
+  // await categoryPage.open('/category/power-tools');
   await categoryPage.expectCategoryPageTitle('Category: Power Tools');
   //await categoryPage.expectCategoryPageTitle('Power Tools');
 
