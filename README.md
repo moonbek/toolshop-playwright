@@ -1,0 +1,34 @@
+# Toolshop QA Portfolio
+
+In Sprint 1, I tested Toolshop's product catalog, product detail pages, category filters, and contact form.
+
+## Sprint 1 Coverage
+
+- **Product catalog (TQA-1)** - verified that product cards display an image, name, and price.
+- **Product details (TQA-3)** — checked the product information and the placement of the Related Products section.
+- **Category filters (TQA-4)** — checked category navigation and the products shown after applying a filter.
+- **Contact form (TQA-5)** — tested the Subject dropdown, message validation, and successful submission.
+
+## How to Run the Tests
+
+With Node.js installed, run these commands from the project folder:
+
+```bash
+npm ci
+npx playwright intstall
+npx playwright test
+npx playwright show-report
+```
+
+## Bug Report — TQA-6
+
+The Subject dropdown displays “Status of my order” instead of “Status of order”.
+
+1. Open the Contact page.
+2. Open the Subject dropdown.
+3. Check the label for the order status option.
+
+**Expected result** — “Status of order”  
+**Actual result** — “Status of my order”
+
+The same defect reproduced in Chromium, Firefox, and WebKit.
