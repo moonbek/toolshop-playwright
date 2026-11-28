@@ -67,7 +67,7 @@ export class ContactFormPage {
       'Payments',
       'Warranty',
       //'Status of my order',
-      'Status of order',
+      //'Status of order',
     ]
     const options = this.subject.locator('option');
 

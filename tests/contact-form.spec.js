@@ -36,6 +36,17 @@ test('verify all options from dropdown Subject menu are visible', async({page}) 
   // verify dropdown displayed and all options visible
   await contactPage.expectDropdownOptionsVisible();
 })
+test('TQA-6: Subject includes "Status of order"', async ({ page }) => {
+  await page.goto('/contact');
+
+  const subject = page.getByLabel('Subject');
+  await expect(subject).toBeVisible();
+
+  test.fail(true, 'TQA-6: The site shows "Status of my order"');
+  await expect(
+    subject.locator('option').filter({ hasText: /^Status of order$/ })
+  ).toBeAttached();
+});
 
 test('verify length of message must be at least 50', async({page}) => {
   await page.goto('/contact');
