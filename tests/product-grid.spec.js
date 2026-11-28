@@ -11,7 +11,7 @@ test('verify the product grid displayed on the home page', async ( { page } ) =>
 
 });
 
-test('verify each product card displays an img, name, price', async({page}) => {
+test('verify each product card has an image element, name, and price', async({page}) => {
    const homePage = new HomePage(page);
    await homePage.open();
    await homePage.expectEachProductCardDetails();

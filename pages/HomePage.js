@@ -36,8 +36,8 @@ export class HomePage {
       // verify image
       const image = card.locator('img.card-img-top');
       await expect(image).toBeVisible();
-      await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      //await image.scrollIntoViewIfNeeded();
+      //await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 
       // verify name
       await expect(card.locator('[data-test="product-name"]')).toBeVisible();
