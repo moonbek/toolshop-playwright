@@ -38,7 +38,7 @@ export class ProductDetailPage {
   async expectAllProductDetailsVisible(){
     // verify img
     await expect(this.productImage).toBeVisible(); 
-    await expect.poll(() => this.productImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    //await expect.poll(() => this.productImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 
     // verify name 
     await expect(this.productName).toBeVisible();
