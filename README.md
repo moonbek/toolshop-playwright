@@ -32,3 +32,15 @@ The Subject dropdown displays “Status of my order” instead of “Status of o
 **Actual result** — “Status of my order”
 
 The same defect reproduced in Chromium, Firefox, and WebKit.
+
+## Manual Test Case — Contact Form (TQA-5)
+
+| Field | Details |
+| --- | --- |
+| Requirement | The Subject dropdown includes `Status of order`. |
+| Steps | Open the Contact page. Open the Subject dropdown and check the order status option. |
+| Expected result | The dropdown shows `Status of order`. |
+| Actual result | The dropdown shows `Status of my order`. |
+| Result | Fail. See bug report TQA-6. |
+
+**Automated test:** [contact-form.spec.js](tests/contact-form.spec.js)
