@@ -59,12 +59,16 @@ export class HomePage {
     await expect(this.selectedCard).toBeVisible();
     await this.selectedCard.click();
 
+    // verify URL
+    await expect(this.page).toHaveURL(/product/);
+
+    await expect(this.page.getByRole('heading', { name: productName })).toBeVisible();
+
     return productName; 
 
-    // await expect(this.page.getByRole('heading', { name: productName })).toBeVisible();
+    
 
-    // // verify URL
-    // await expect(this.page).toHaveURL(/product/);
+    
 
     // // verify product name
     // await expect(this.page.locator('[data-test="product-name"]')).toBeVisible();
