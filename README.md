@@ -9,6 +9,19 @@ In Sprint 1, I tested Toolshop's product catalog, product detail pages, category
 - **Category filters (TQA-4)** — checked category navigation and the products shown after applying a filter.
 - **Contact form (TQA-5)** — tested the Subject dropdown, message validation, and successful submission.
 
+## Sprint 2.1 — Overview & Pagination
+
+### Product Overview (TQA-7)
+
+- Reused existing test coverage from Sprint 1.
+- Verified that the product grid is displayed.
+- Verified product card information.
+- Improved product detail navigation by adding URL validation.
+- Regression tests passed in Chromium, Firefox, and WebKit.
+- GitHub Actions CI checks passed.
+
+**Automated tests:** [product-grid.spec.js](tests/product-grid.spec.js)
+
 ## How to Run the Tests
 
 With Node.js installed, run these commands from the project folder:
