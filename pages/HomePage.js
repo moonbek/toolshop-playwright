@@ -10,12 +10,35 @@ export class HomePage {
     this.productCards = this.page.locator('a.card[data-test^="product-"]');
     
     this.selectedCard = this.productCards.first();
+
+    // pagination
+    this.pagination = this.page.locator('ul.pagination');
   }
 
   // open home page
   async open() {
     await this.page.goto('/');
   }
+
+  // verify pagination
+  async expectPaginationVisible(){
+    // scroll down
+    await this.pagination.scrollIntoViewIfNeeded();
+    await expect(this.pagination).toBeVisible();
+
+    const gridBox = await this.productGrid.boundingBox();
+    const paginationBox = await this.pagination.boundingBox();
+    
+    expect(gridBox).not.toBeNull();
+    expect(paginationBox).not.toBeNull();
+    expect(paginationBox.y).toBeGreaterThanOrEqual(gridBox.y + gridBox.height);
+    
+   
+  }
+   
+
+
+    
 
   // verify product grid visible
   async expectProductGridVisibel() {
