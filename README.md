@@ -22,6 +22,17 @@ In Sprint 1, I tested Toolshop's product catalog, product detail pages, category
 
 **Automated tests:** [product-grid.spec.js](tests/product-grid.spec.js)
 
+### Pagination (TQA-8)
+
+- Verified pagination controls are displayed below the product grid (TC-15).
+- Verified the product grid updates when navigating to another page (TC-16).
+- Verified the current page number is highlighted.
+- Compared product names before and after pagination.
+- Cross-browser tests passed in Chromium, Firefox, and WebKit.
+- Full local regression testing: 51 tests passed.
+
+**Automated tests:** [product-grid.spec.js](tests/product-grid.spec.js)
+
 ## How to Run the Tests
 
 With Node.js installed, run these commands from the project folder:

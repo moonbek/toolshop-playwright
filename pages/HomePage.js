@@ -13,7 +13,16 @@ export class HomePage {
 
     // pagination
     this.pagination = this.page.locator('ul.pagination');
+
+    // product names
+    this.productNames = this.productCards.locator('[data-test="product-name"]');
+
+    // page 2
+    this.page2Button = this.pagination.locator('[aria-label="Page-2"]');
+    this.activePage2 = this.pagination.locator('[class="page-item active"] [aria-label="Page-2"]');
   }
+
+  // METHODS=======================
 
   // open home page
   async open() {
@@ -36,10 +45,6 @@ export class HomePage {
    
   }
    
-
-
-    
-
   // verify product grid visible
   async expectProductGridVisibel() {
     await expect(this.productGrid).toBeVisible();
@@ -89,10 +94,6 @@ export class HomePage {
 
     return productName; 
 
-    
-
-    
-
     // // verify product name
     // await expect(this.page.locator('[data-test="product-name"]')).toBeVisible();
     // await expect(this.page.locator('[data-test="product-name"]')).not.toBeEmpty();
@@ -102,6 +103,37 @@ export class HomePage {
     // await expect(this.page.locator('[data-test="product-description"]')).not.toBeEmpty();
     
   }
+
+  // verify Pagination functionality
+  async verifyPaginationFunctionality(){
+    await expect(this.productCards.first()).toBeVisible();
+    const arrayProductNames = await this.productNames.allTextContents();
+
+    console.log('Page 1:', arrayProductNames);
+
+    // click on page 2
+    await expect(this.page2Button).toBeVisible();
+    await this.page2Button.click();
+
+    await expect(this.productNames.first()).not.toHaveText(arrayProductNames[0]);
+    
+
+    const arrayProductNamesPage2 = await this.productNames.allTextContents();
+    console.log('Page 2:', arrayProductNamesPage2);
+
+    expect(arrayProductNames).not.toEqual(arrayProductNamesPage2);
+
+    await expect(this.activePage2).toBeVisible();
+    
+
+
+
+  }
+
+    
+
+    
+
 
 }
       
