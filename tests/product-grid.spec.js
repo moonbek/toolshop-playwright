@@ -33,4 +33,14 @@ test('[TQA-8][AC3][TC-15] Verify pagination controls are displayed below the pro
   await homePage.expectPaginationVisible();
 })
 
+// verify Pagination functionality
+test('[TQA-8][AC4][TC-16] Verify product grid updates and current page number is highlighted', async({page}) => {
+  const homePage = new HomePage(page);
+  await homePage.open();
+
+  await homePage.verifyPaginationFunctionality();
+
+
+})
+
 
