@@ -20,6 +20,9 @@ export class HomePage {
     // page 2
     this.page2Button = this.pagination.locator('[aria-label="Page-2"]');
     this.activePage2 = this.pagination.locator('[class="page-item active"] [aria-label="Page-2"]');
+
+    // search field
+    this.searchInput = this.page.getByRole('textbox', {name: 'Search', exact: true});
   }
 
   // METHODS=======================
@@ -125,10 +128,15 @@ export class HomePage {
 
     await expect(this.activePage2).toBeVisible();
     
-
-
-
   }
+
+  // verify search field displayed
+  async verifySearchField(){
+    await expect(this.searchInput).toBeVisible();
+  }
+
+
+
 
     
 
