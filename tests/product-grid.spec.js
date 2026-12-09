@@ -40,7 +40,17 @@ test('[TQA-8][AC4][TC-16] Verify product grid updates and current page number is
 
   await homePage.verifyPaginationFunctionality();
 
-
 })
+
+// verify Search Input field
+test('[TQA-9][AC5][TC-17] Verify Search input field displayed', async({page}) =>{
+  const homePage = new HomePage(page);
+  await homePage.open();
+
+  // search field displayed
+  await homePage.verifySearchField();
+  
+})
+
 
 
