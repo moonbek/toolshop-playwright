@@ -52,5 +52,16 @@ test('[TQA-9][AC5][TC-17] Verify Search input field displayed', async({page}) =>
   
 })
 
+// verify Search not executed and error displayed after entering fewer then 3 characters
+test('[TQA-9][AC6][TC-18] Verify Search not executed and error displayed afger entering less then 3 characters', async({page}) =>{
+  const homePage = new HomePage(page);
+  await homePage.open();
 
+  // entering fewer then 3 characters and click search button
+  await homePage.verifyProductGridUnchanged();
+  // verify invalid input
+  await homePage.verifySearchInvalidInput();
+  //TODO: TQA-16 bug report/Validation error message is not displayed/add assertion after the defect is fixed.
+  
+})
 

@@ -23,6 +23,9 @@ export class HomePage {
 
     // search field
     this.searchInput = this.page.getByRole('textbox', {name: 'Search', exact: true});
+
+    // search button
+    this.searchButton = this.page.getByRole('button', {name: 'Search', exact: true} );
   }
 
   // METHODS=======================
@@ -134,6 +137,42 @@ export class HomePage {
   async verifySearchField(){
     await expect(this.searchInput).toBeVisible();
   }
+
+  // verify and click search button
+  async clickSearchButton(){
+    await expect(this.searchButton).toBeVisible();
+    await expect(this.searchButton).toBeEnabled();
+    await this.searchButton.click();
+  }
+
+  // entering search query
+  async enteringSearchQuery(query){
+    await this.searchInput.fill(query);
+  }
+
+
+
+  // verify product grid remains unchange
+  async verifyProductGridUnchanged(){
+    await expect(this.productNames.first()).toBeVisible();
+
+    const productBeforeSearch = await this.productNames.allTextContents();
+    await this.enteringSearchQuery('ab');
+    await this.clickSearchButton();
+    const productAfterSearch = await this.productNames.allTextContents();
+  
+    expect(productAfterSearch).toEqual(productBeforeSearch);
+
+  }
+
+  // verify invalid search input
+  async verifySearchInvalidInput(){
+    await expect(this.searchInput).toHaveClass(/ng-invalid/);
+    const inputClass = await this.searchInput.getAttribute('class');
+
+  }
+
+
 
 
 
