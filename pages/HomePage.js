@@ -26,6 +26,9 @@ export class HomePage {
 
     // search button
     this.searchButton = this.page.getByRole('button', {name: 'Search', exact: true} );
+
+    // search count
+    this.searchResultCount = this.page.locator('[data-test="search_completed"]');
   }
 
   // METHODS=======================
@@ -182,8 +185,32 @@ export class HomePage {
 
     expect(actualLength).toBeLessThanOrEqual(40);
     
-
   }
+
+  // search result displayed mutching product
+  async verifyMatchingPorducts(query){
+    await this.verifySearchField()
+    await this.enteringSearchQuery(query);
+    
+    await this.searchButton.click();
+    await expect(this.searchResultCount).toBeVisible();
+    await expect(this.productNames.first()).toBeVisible();
+    const productNames = await this.productNames.allTextContents();
+
+    // assertion product length
+    expect(productNames.length).toBeGreaterThan(0);
+
+    // check name
+    for(const name of productNames){
+      expect(name.toLowerCase()).toContain(query.toLowerCase());
+      
+    }
+    
+  }
+
+
+
+
 
 
 

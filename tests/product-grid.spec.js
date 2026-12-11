@@ -74,5 +74,14 @@ test('[TQA-9][AC7][TC-19] Verify maximum search length', async({page}) =>{
 
   await homePage.verifyMaxSearchLength();
 
-  
 })
+
+// verify matching products
+test('[TQA-9][AC8][TC-20], Verify matching products', async({page}) => {
+  const homePage = new HomePage(page);
+  await homePage.open();
+
+  await homePage.verifyMatchingPorducts('plier');
+
+})
+  
