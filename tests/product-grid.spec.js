@@ -65,3 +65,14 @@ test('[TQA-9][AC6][TC-18] Verify Search not executed and error displayed afger e
   
 })
 
+// verify max length
+test('[TQA-9][AC7][TC-19] Verify maximum search length', async({page}) =>{
+  const homePage = new HomePage(page);
+  await homePage.open();
+
+  test.fail(true, 'TQA-17: Search input accepts more than 40 characters');
+
+  await homePage.verifyMaxSearchLength();
+
+  
+})

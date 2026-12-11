@@ -172,6 +172,19 @@ export class HomePage {
 
   }
 
+  // max length
+  async verifyMaxSearchLength(){
+    await this.verifySearchField();
+    await this.enteringSearchQuery('a'.repeat(41));
+
+    const actualValue = await this.searchInput.inputValue();
+    const actualLength = actualValue.length;
+
+    expect(actualLength).toBeLessThanOrEqual(40);
+    
+
+  }
+
 
 
 
