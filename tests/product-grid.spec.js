@@ -70,6 +70,7 @@ test('[TQA-9][AC7][TC-19] Verify maximum search length', async({page}) =>{
   const homePage = new HomePage(page);
   await homePage.open();
 
+  // expected failure due to known defect TQA-17`
   test.fail(true, 'TQA-17: Search input accepts more than 40 characters');
 
   await homePage.verifyMaxSearchLength();
@@ -84,4 +85,16 @@ test('[TQA-9][AC8][TC-20], Verify matching products', async({page}) => {
   await homePage.verifyMatchingPorducts('plier');
 
 })
+  
+// verify search resets filters
+test('[TQA-9][AC9][TC-21] Verify search resets all active filters', async({page}) =>{
+  const homePage = new HomePage(page);
+  await homePage.open()
+
+  // expected failure due to known defect TQA-18
+  test.fail(true, 'TQA-18: Sorting dropdown does not reset to its default state after submitting a search query');
+
+  
+    await homePage.verifySearchResetsFilters();
+  })
   

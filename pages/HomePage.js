@@ -29,9 +29,55 @@ export class HomePage {
 
     // search count
     this.searchResultCount = this.page.locator('[data-test="search_completed"]');
+
+    // sorting dropdown
+    this.sortDropdown = this.page.getByRole('combobox', { name: 'sort', exact: true });
+
+    // category checkbox
+    this.categoryCheckbox = this.page.getByRole('checkbox', {name: 'Hammer', exact: true});
+
+    // brand  checkbox
+    this.brandCheckbox = this.page.getByRole('checkbox', {name: 'MightyCraft Hardware', exact: true});
+
+
+
   }
 
   // METHODS=======================
+  // verify that all active filters are reset after submiting a search query
+  async verifySearchResetsFilters(){
+    // sort dropdown option
+    await expect(this.sortDropdown).toBeVisible();
+    const defaultSortValue = await this.sortDropdown.inputValue();
+    await this.sortDropdown.selectOption({ value: 'name,asc' });
+    
+
+    await expect(this.categoryCheckbox).toBeVisible();
+    await this.categoryCheckbox.check();
+
+    await expect(this.brandCheckbox).toBeVisible();
+    await this.brandCheckbox.check();
+
+    await expect(this.searchInput).toBeVisible();
+    await this.searchInput.fill('hammer');
+
+    await expect(this.searchButton).toBeVisible();
+    await this.searchButton.click();
+
+    // assertion category and brand reset to default 
+    await expect(this.categoryCheckbox).not.toBeChecked();
+    await expect(this.brandCheckbox).not.toBeChecked();
+
+    // verify sorting dropdown resets to default
+    await expect(this.sortDropdown).toHaveValue(defaultSortValue);
+
+  
+
+  }
+
+
+
+
 
   // open home page
   async open() {
@@ -118,17 +164,17 @@ export class HomePage {
     await expect(this.productCards.first()).toBeVisible();
     const arrayProductNames = await this.productNames.allTextContents();
 
-    console.log('Page 1:', arrayProductNames);
 
     // click on page 2
     await expect(this.page2Button).toBeVisible();
     await this.page2Button.click();
 
+    await expect(this.productNames.first()).toBeVisible();
     await expect(this.productNames.first()).not.toHaveText(arrayProductNames[0]);
     
 
     const arrayProductNamesPage2 = await this.productNames.allTextContents();
-    console.log('Page 2:', arrayProductNamesPage2);
+   
 
     expect(arrayProductNames).not.toEqual(arrayProductNamesPage2);
 
@@ -189,13 +235,29 @@ export class HomePage {
 
   // search result displayed mutching product
   async verifyMatchingPorducts(query){
+    //await expect(this.verifySearchField).toBeVisible();
     await this.verifySearchField()
-    await this.enteringSearchQuery(query);
+
+    //await this.enteringSearchQuery(query);
+    await expect(this.searchInput).toBeVisible();
+    await this.searchInput.fill(query);
     
     await this.searchButton.click();
     await expect(this.searchResultCount).toBeVisible();
+
+    await expect.poll(async () => {
+      const names = await this.productNames.allTextContents();
+      console.log(names);
+
+      return names.length > 0 &&
+          names.every(name =>
+              name.toLowerCase().includes(query.toLowerCase())
+          );
+    }).toBe(true);
+
     await expect(this.productNames.first()).toBeVisible();
     const productNames = await this.productNames.allTextContents();
+    console.log(productNames);
 
     // assertion product length
     expect(productNames.length).toBeGreaterThan(0);
@@ -215,14 +277,14 @@ export class HomePage {
 
 
 
-
-
-    
-
-    
-
-
 }
+
+
+    
+
+    
+
+
       
 
 
