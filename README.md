@@ -33,13 +33,37 @@ In Sprint 1, I tested Toolshop's product catalog, product detail pages, category
 
 **Automated tests:** [product-grid.spec.js](tests/product-grid.spec.js)
 
+## Sprint 2.2 — Search
+
+### Product Search (TQA-9)
+
+- Verified that the search input field is displayed (TC-17).
+- Tested minimum search length validation (TC-18).
+- Tested maximum search length validation (TC-19).
+- Verified that search results display only matching products (TC-20).
+- Tested that active filters reset after submitting a search query (TC-21).
+
+**Automated tests:** [product-grid.spec.js](tests/product-grid.spec.js)
+
+### Known Defects
+
+- **TQA-16** — Validation error message is not displayed when the search query contains fewer than 3 characters.
+- **TQA-17** — Search input accepts more than 40 characters.
+- **TQA-18** — Sorting dropdown does not reset to its default state after submitting a search query.
+
+### Automation Notes
+
+- TC-18 is partially automated due to TQA-16.
+- TC-19 is marked as an expected failure using `test.fail()`.
+- TC-21 is marked as an expected failure using `test.fail()`.
+
 ## How to Run the Tests
 
 With Node.js installed, run these commands from the project folder:
 
 ```bash
 npm ci
-npx playwright intstall
+npx playwright install
 npx playwright test
 npx playwright show-report
 ```
