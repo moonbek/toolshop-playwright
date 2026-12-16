@@ -39,11 +39,34 @@ export class HomePage {
     // brand  checkbox
     this.brandCheckbox = this.page.getByRole('checkbox', {name: 'MightyCraft Hardware', exact: true});
 
+    // side bar
+    this.sideBar = this.page.locator('div[id="filters"]')
 
+    // category filter
+    this.categoryFilter = this.sideBar.getByText('By category');
+    this.handToolsCategory = this.sideBar.getByRole('checkbox', {name: 'Hand Tools', exact: true});
+    this.powerToolsCategory = this.sideBar.getByRole('checkbox', {name: 'Power Tools', exact: true});
+    this.otherCategory = this.sideBar.getByRole('checkbox', {name: 'Other', exact: true});
+
+  }
+    
+  
+
+
+
+
+  // METHODS=======================
+  // verify category filter
+  async verifyCategoryFilter(){
+    // for loop
+    const elements = [this.sideBar, this.categoryFilter, this.handToolsCategory, this.powerToolsCategory,this.otherCategory];
+    for(const element of elements){
+      await expect(element).toBeVisible();
+    }
 
   }
 
-  // METHODS=======================
+
   // verify that all active filters are reset after submiting a search query
   async verifySearchResetsFilters(){
     // sort dropdown option
