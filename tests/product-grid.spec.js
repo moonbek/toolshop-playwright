@@ -97,4 +97,12 @@ test('[TQA-9][AC9][TC-21] Verify search resets all active filters', async({page}
   
     await homePage.verifySearchResetsFilters();
   })
+
+  // verify that category filter is displayed
+  test('[TQA-10][AC10][TC-22] Verify category filter displaye', async({page}) =>{
+    const homePage = new HomePage(page);
+    await homePage.open()
+
+    await homePage.verifyCategoryFilter();
+  })
   
