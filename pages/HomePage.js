@@ -48,6 +48,17 @@ export class HomePage {
     this.powerToolsCategory = this.sideBar.getByRole('checkbox', {name: 'Power Tools', exact: true});
     this.otherCategory = this.sideBar.getByRole('checkbox', {name: 'Other', exact: true});
 
+    // category group
+    this.handToolsGroup = this.getCategoryGroup('Hand Tools');
+    this.powerToolsGroup = this.getCategoryGroup('Power Tools');
+    this.otherGroup = this.getCategoryGroup('Other');
+
+    // children category
+    this.handToolsChildren = this.getCategoryChildren('Hand Tools')
+    this.powerToolsChildren = this.getCategoryChildren('Power Tools');
+    this.otherChildren = this.getCategoryChildren('Other');
+   
+
   }
     
   
@@ -55,7 +66,53 @@ export class HomePage {
 
 
 
+  
+
+  // LOCATOR METHODS =================
+
+  // universal childer category
+  getCategoryChildren(categoryName){
+    return this.getCategoryGroup(categoryName).locator('ul').getByRole('checkbox');
+  }
+
+  // universal category group
+  getCategoryGroup(categoryName){
+    return this.sideBar.locator('div.checkbox')
+    .filter({ has: this.page.getByRole('checkbox', { name: categoryName, exact: true }) });
+  }
+
   // METHODS=======================
+
+  // verify other group a tree structure with parent and child categories
+  async verifyOtherHierarchy(){
+    await expect(this.otherGroup).toBeVisible();
+    console.log(await this.otherGroup.count());
+
+    console.log(await this.otherChildren.count());
+    
+    await expect(this.otherChildren.filter({ visible: true })).toHaveCount(5);
+  }
+
+  // verify power Tools group a tree structure with parent and child categories
+  async verifyPowerToolsHierarchy(){
+    await expect(this.powerToolsGroup).toBeVisible();
+    console.log(await this.powerToolsGroup.count());
+
+    console.log(await this.powerToolsChildren.count());
+    await expect(this.powerToolsChildren.filter({visible: true})).toHaveCount(4);
+
+  }
+    
+  // verify hand Tools Group a tree structure with parent and child categories.
+  async verifyHandToolsHierarchy(){
+    await expect(this.handToolsGroup).toBeVisible();
+    console.log(await this.handToolsGroup.count());
+    
+    console.log(await this.handToolsChildren.count());
+    await expect(this.handToolsChildren.filter({visible: true})).toHaveCount(7);
+   
+  }
+
   // verify category filter
   async verifyCategoryFilter(){
     // for loop
@@ -65,6 +122,12 @@ export class HomePage {
     }
 
   }
+
+
+
+
+
+
 
 
   // verify that all active filters are reset after submiting a search query

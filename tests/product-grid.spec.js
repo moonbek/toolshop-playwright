@@ -106,3 +106,13 @@ test('[TQA-9][AC9][TC-21] Verify search resets all active filters', async({page}
     await homePage.verifyCategoryFilter();
   })
   
+  // verify that categories displayed in a tree structure with parent and child categories
+  test('[TQA-10][AC11][TC-23] Verify categories in a tree structure with parents and child categories', async({page}) =>{
+    const homePage = new HomePage(page);
+    await homePage.open();
+
+    await homePage.verifyHandToolsHierarchy();
+    await homePage.verifyPowerToolsHierarchy();
+    await homePage.verifyOtherHierarchy();
+
+  })
