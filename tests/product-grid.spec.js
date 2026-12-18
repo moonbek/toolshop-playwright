@@ -1,5 +1,5 @@
 // @ts-check
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { HomePage } from '../pages/HomePage.js';
 
 
@@ -115,4 +115,17 @@ test('[TQA-9][AC9][TC-21] Verify search resets all active filters', async({page}
     await homePage.verifyPowerToolsHierarchy();
     await homePage.verifyOtherHierarchy();
 
+  })
+
+  // verify that after the parent category is checked then all child categories are checked and product grid displays products from selected categories.
+  test('[TQA-10][AC12][TC-24] Verify parent box checked and child categories all checked and products visible', async ({page}) => {
+    const homePage = new HomePage(page);
+    await homePage.open();
+
+    await homePage.verifyCategoryFilter();
+
+    await homePage.checkParentCategory('Power Tools');
+    await homePage.verifyAllChildrenChecked('Power Tools');
+    await homePage.verifyFilterdProducts('Power Tools');
+   
   })

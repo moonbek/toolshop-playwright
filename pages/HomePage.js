@@ -81,14 +81,69 @@ export class HomePage {
     .filter({ has: this.page.getByRole('checkbox', { name: categoryName, exact: true }) });
   }
 
+  // universal category children names
+  getCategoryChildrenNames(categoryName){
+    return this.getCategoryGroup(categoryName).locator('ul').locator('label');
+  }
+
   // METHODS=======================
+
+  // verify filterd products
+  async verifyFilterdProducts(categoryName){
+    const arrayProductNames = await this.productNames.allTextContents();
+    
+    const categoryNames = await this.getCategoryChildrenNames(categoryName).allTextContents();
+
+
+    const cleanCategoryNames = categoryNames.map(name => name.trim());
+    
+
+    for(const productName of arrayProductNames){
+   
+      const isMatching = cleanCategoryNames.some(category => productName.includes(category));
+      
+
+      expect(isMatching).toEqual(true)
+    }
+
+    
+  }
+
+  // verify children categories checkbox checked
+  async verifyAllChildrenChecked(categoryName){
+    const childrenCheckboxs = this.getCategoryChildren(categoryName);
+    const numberOfBoxes = await childrenCheckboxs.count();
+
+    expect(numberOfBoxes).toBeGreaterThan(0);
+    for(let i = 0; i < numberOfBoxes; i++){
+      
+      await expect(childrenCheckboxs.nth(i)).toBeChecked();
+
+    }
+  }
+
+  // check parent category
+  async checkParentCategory(categoryName){
+    const checkBox = this.sideBar.getByRole('checkbox', {name: categoryName, exact: true});
+    await expect(this.productCards.first()).toBeVisible();
+    const productsBeforeFilter = await this.productNames.allTextContents();
+    await expect(checkBox).toBeVisible();
+    await checkBox.check();
+    await expect(checkBox).toBeChecked();
+
+    //await expect(this.productNames.first()).not.toHaveText(productsBeforeFilter[0]);
+
+    await expect.poll(async () => {
+      const names = await this.productNames.allTextContents();
+    
+
+      return names;}).not.toEqual(productsBeforeFilter);
+
+  }
 
   // verify other group a tree structure with parent and child categories
   async verifyOtherHierarchy(){
     await expect(this.otherGroup).toBeVisible();
-    console.log(await this.otherGroup.count());
-
-    console.log(await this.otherChildren.count());
     
     await expect(this.otherChildren.filter({ visible: true })).toHaveCount(5);
   }
@@ -96,9 +151,7 @@ export class HomePage {
   // verify power Tools group a tree structure with parent and child categories
   async verifyPowerToolsHierarchy(){
     await expect(this.powerToolsGroup).toBeVisible();
-    console.log(await this.powerToolsGroup.count());
-
-    console.log(await this.powerToolsChildren.count());
+    
     await expect(this.powerToolsChildren.filter({visible: true})).toHaveCount(4);
 
   }
@@ -106,9 +159,7 @@ export class HomePage {
   // verify hand Tools Group a tree structure with parent and child categories.
   async verifyHandToolsHierarchy(){
     await expect(this.handToolsGroup).toBeVisible();
-    console.log(await this.handToolsGroup.count());
-    
-    console.log(await this.handToolsChildren.count());
+   
     await expect(this.handToolsChildren.filter({visible: true})).toHaveCount(7);
    
   }
@@ -122,11 +173,6 @@ export class HomePage {
     }
 
   }
-
-
-
-
-
 
 
 
@@ -205,8 +251,6 @@ export class HomePage {
       // verify image
       const image = card.locator('img.card-img-top');
       await expect(image).toBeVisible();
-      //await image.scrollIntoViewIfNeeded();
-      //await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 
       // verify name
       await expect(card.locator('[data-test="product-name"]')).toBeVisible();
@@ -234,14 +278,6 @@ export class HomePage {
     await expect(this.page.getByRole('heading', { name: productName })).toBeVisible();
 
     return productName; 
-
-    // // verify product name
-    // await expect(this.page.locator('[data-test="product-name"]')).toBeVisible();
-    // await expect(this.page.locator('[data-test="product-name"]')).not.toBeEmpty();
-
-    // // verify product description
-    // await expect(this.page.locator('[data-test="product-description"]')).toBeVisible();
-    // await expect(this.page.locator('[data-test="product-description"]')).not.toBeEmpty();
     
   }
 
@@ -333,7 +369,7 @@ export class HomePage {
 
     await expect.poll(async () => {
       const names = await this.productNames.allTextContents();
-      console.log(names);
+      
 
       return names.length > 0 &&
           names.every(name =>
@@ -343,7 +379,6 @@ export class HomePage {
 
     await expect(this.productNames.first()).toBeVisible();
     const productNames = await this.productNames.allTextContents();
-    console.log(productNames);
 
     // assertion product length
     expect(productNames.length).toBeGreaterThan(0);
@@ -358,12 +393,25 @@ export class HomePage {
 
 
 
-
-
-
-
-
 }
+
+
+
+
+
+
+
+    
+
+    
+    
+   
+
+
+
+
+
+
 
 
     
