@@ -88,6 +88,25 @@ export class HomePage {
 
   // METHODS=======================
 
+  // uncheck all child categories
+  async uncheckAllChildCategories(categoryName){
+    const childrenCheckboxs = this.getCategoryChildren(categoryName);
+    const numberOfBoxes = await childrenCheckboxs.count();
+
+    expect(numberOfBoxes).toBeGreaterThan(0);
+    for(let i = 0; i < numberOfBoxes; i++){
+      await expect(childrenCheckboxs.nth(i)).toBeChecked();
+      await childrenCheckboxs.nth(i).uncheck();
+      await expect(childrenCheckboxs.nth(i)).not.toBeChecked();
+    }
+  }
+
+  // verify parent category unchecked
+  async verifyParentUnchecked(categoryName){
+    const parentCheckbox = this.sideBar.getByRole('checkbox', {name: categoryName, exact: true});
+    await expect(parentCheckbox).not.toBeChecked();
+  }
+
   // verify filterd products
   async verifyFilterdProducts(categoryName){
     const arrayProductNames = await this.productNames.allTextContents();
