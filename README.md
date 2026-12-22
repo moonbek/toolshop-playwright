@@ -57,6 +57,28 @@ In Sprint 1, I tested Toolshop's product catalog, product detail pages, category
 - TC-19 is marked as an expected failure using `test.fail()`.
 - TC-21 is marked as an expected failure using `test.fail()`.
 
+## Sprint 2.3 – Category Filter
+
+### Category Filter (TQA-10)
+
+- Verified that the category filter is displayed (TC-22).
+- Verified the hierarchical structure of parent and child categories (TC-23).
+- Verified automatic selection of child categories when a parent category is selected (TC-24).
+- Verified that displayed product names match the selected child categories (TC-24).
+- Verified automatic deselection of the parent category when all its child categories are unchecked (TC-25).
+- Implemented reusable locators and methods using Page Object Model (POM).
+- Cross-browser tests passed in Chromium, Firefox, and WebKit.
+- Full local regression testing: 78 tests passed.
+- GitHub Actions CI passed after re-run.
+
+**Automated tests:** [product-grid.spec.js](tests/product-grid.spec.js)
+
+### Automation Notes
+
+- TC-24 and TC-25 use the Power Tools category.
+- Product filtering is verified by matching product names with child category names.
+- TC-20 showed intermittent failures in Firefox CI; the root cause is not confirmed.
+
 ## How to Run the Tests
 
 With Node.js installed, run these commands from the project folder:
